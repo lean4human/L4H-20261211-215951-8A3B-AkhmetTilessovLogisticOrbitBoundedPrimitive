@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The orbit $\\psi\\colon\\mathbb Z\\to[0,1]$ obeys\n\n$$\\psi_{i+1}=\\frac{98}{25}\\,\\psi_i(1-\\psi_i)\\qquad(i\\in\\mathbb Z).$$",
+      "id": "orbit",
+      "lean_fragment": "∃ ψ : ℤ → ℝ,\n  (∀ i : ℤ, ψ i ∈ Set.Icc (0 : ℝ) 1) ∧\n  (∀ i : ℤ, ψ (i + 1) = (98 / 25 : ℝ) * ψ i * (1 - ψ i)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "There are integer sequences $(\\zeta_n)$ and $(\\eta_n)$ both tending to $+\\infty$, and a real $\\varepsilon_0>0$, such that\n\n$$\\lim_{n\\to\\infty}|\\psi_{i+\\zeta_n}-\\psi_i|=0\\quad(i\\in\\mathbb Z),\\qquad |\\psi_{\\zeta_n+\\eta_n}-\\psi_{\\eta_n}|\\ge\\varepsilon_0\\quad(n\\in\\mathbb N).$$\n\nThe return limit is uniform on each bounded interval of integer indices, since every such interval has finitely many indices.",
+      "id": "return-and-separation",
+      "lean_fragment": "  (∃ (ζ η : ℕ → ℤ) (ε₀ : ℝ),\n    0 < ε₀ ∧ Filter.Tendsto ζ Filter.atTop Filter.atTop ∧\n    Filter.Tendsto η Filter.atTop Filter.atTop ∧\n    (∀ (i : ℤ) (ε : ℝ), 0 < ε →\n      ∃ N : ℕ, ∀ n : ℕ, N ≤ n → |ψ (i + ζ n) - ψ i| < ε) ∧\n    (∀ n : ℕ, ε₀ ≤ |ψ (ζ n + η n) - ψ (η n)|)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a bi-infinite logistic orbit $\\psi$ satisfying the assumptions below, define the step function and its exponential filter by\n\n$$\\Omega_\\psi(u)=\\psi_{\\lfloor u\\rfloor},\\qquad \\Theta_\\psi(s)=\\int_{-\\infty}^{s}e^{-2(s-u)}\\Omega_\\psi(u)\\,du.$$",
+      "id": "step-function",
+      "lean_fragment": "  (let Ω : ℝ → ℝ := fun u => ψ (Int.floor u)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a bi-infinite logistic orbit $\\psi$ satisfying the assumptions below, define the step function and its exponential filter by\n\n$$\\Omega_\\psi(u)=\\psi_{\\lfloor u\\rfloor},\\qquad \\Theta_\\psi(s)=\\int_{-\\infty}^{s}e^{-2(s-u)}\\Omega_\\psi(u)\\,du.$$",
+      "id": "exponential-filter",
+      "lean_fragment": "   let Θ : ℝ → ℝ := fun s =>\n     MeasureTheory.integral (MeasureTheory.volume.restrict (Set.Iic s))\n       (fun u => Real.exp (-2 * (s - u)) * Ω u)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist such an orbit $\\psi$ for which the primitive\n\n$$I_\\psi(t)=\\int_0^t\\Theta_\\psi(s)\\,ds=\\int_0^t\\int_{-\\infty}^{s}e^{-2(s-u)}\\Omega_\\psi(u)\\,du\\,ds$$",
+      "id": "oriented-primitive",
+      "lean_fragment": "   ∃ M : ℝ, ∀ t : ℝ, |(∫ s in (0 : ℝ)..t, Θ s)| ≤ M)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist such an orbit $\\psi$ for which the primitive\n\n$$I_\\psi(t)=\\int_0^t\\Theta_\\psi(s)\\,ds=\\int_0^t\\int_{-\\infty}^{s}e^{-2(s-u)}\\Omega_\\psi(u)\\,du\\,ds$$\n\nis bounded on $\\mathbb R$? In other words, can one choose such an orbit and a finite constant $M$ such that $|I_\\psi(t)|\\le M$ for all $t\\in\\mathbb R$?",
+      "id": "global-bound",
+      "lean_fragment": "   ∃ M : ℝ, ∀ t : ℝ, |(∫ s in (0 : ℝ)..t, Θ s)| ≤ M)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-435a357bc547d58da1722a46d5af74a2239be192",
+  "reading": {
+    "en": {
+      "contribution": "The target fixes the bi-infinite orbit conditions and asks whether some such orbit gives a filtered function whose integral from zero stays bounded on the entire real line.",
+      "credit": "Marat Akhmet and Nurlan Tilessov pose the bounded-integral question in their journal article. They credit Akhmet's monograph Ultra Poincaré Chaos and Alpha Labeling for the alpha-unpredictable logistic orbit.",
+      "motivation": "The authors ask whether their filtered logistic construction supplies an example to which the bounded-primitive theorem applies.",
+      "statement": "For a bi-infinite logistic orbit $\\psi$ satisfying the assumptions below, define the step function and its exponential filter by\n\n$$\\Omega_\\psi(u)=\\psi_{\\lfloor u\\rfloor},\\qquad \\Theta_\\psi(s)=\\int_{-\\infty}^{s}e^{-2(s-u)}\\Omega_\\psi(u)\\,du.$$\n\nDoes there exist such an orbit $\\psi$ for which the primitive\n\n$$I_\\psi(t)=\\int_0^t\\Theta_\\psi(s)\\,ds=\\int_0^t\\int_{-\\infty}^{s}e^{-2(s-u)}\\Omega_\\psi(u)\\,du\\,ds$$\n\nis bounded on $\\mathbb R$? In other words, can one choose such an orbit and a finite constant $M$ such that $|I_\\psi(t)|\\le M$ for all $t\\in\\mathbb R$?",
+      "title": "Can Akhmet and Tilessov's filtered logistic orbit yield a bounded primitive?"
+    },
+    "zh": {
+      "contribution": "冻结命题明确双向无穷轨道的回返与分离条件，询问是否存在这样的轨道，使滤波函数从零到任意实数的积分在全实轴上有界。",
+      "credit": "Marat Akhmet 与 Nurlan Tilessov 在期刊论文中提出有界积分问题。他们把阿尔法不可预测逻辑斯蒂轨道的已有结果归于 Akhmet 的专著《Ultra Poincaré Chaos and Alpha Labeling》。",
+      "motivation": "作者希望知道其经过指数滤波的逻辑斯蒂轨道构造能否为原函数定理提供一个满足有界性假设的实例。",
+      "statement": "对满足下列条件的双向无穷 logistic 轨道 $\\psi$，定义阶梯函数及其指数滤波为\n\n$$\\Omega_\\psi(u)=\\psi_{\\lfloor u\\rfloor},\\qquad \\Theta_\\psi(s)=\\int_{-\\infty}^{s}e^{-2(s-u)}\\Omega_\\psi(u)\\,du.$$\n\n是否存在这样的轨道 $\\psi$，使得原函数\n\n$$I_\\psi(t)=\\int_0^t\\Theta_\\psi(s)\\,ds=\\int_0^t\\int_{-\\infty}^{s}e^{-2(s-u)}\\Omega_\\psi(u)\\,du\\,ds$$\n\n在 $\\mathbb R$ 上有界？也就是说，能否选出这样的轨道和有限常数 $M$，使得对所有 $t\\in\\mathbb R$ 都有 $|I_\\psi(t)|\\le M$？",
+      "title": "Akhmet 与 Tilessov 的滤波轨道能否产生有界原函数？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-215951-8A3B-AkhmetTilessovLogisticOrbitBoundedPrimitive",
+  "review_scope": {
+    "boundary_cases": "The closed unit interval includes both endpoints. The floor convention assigns an integer to the cell starting there and works at negative arguments. The primitive uses oriented limits at negative endpoints and vanishes at zero.",
+    "correspondence": {
+      "conclusion": "There is an orbit obeying these conditions and a single real constant that bounds the absolute value of its primitive at every real endpoint.",
+      "correspondence": "The local pointwise return entails uniform return on each bounded integer window by taking a maximum of finitely many tail thresholds. The step function, exponential integral and oriented primitive implement the displayed definitions.",
+      "definitions": "Equations One and Two specify the logistic recurrence and exponential filter. The half-open unit cells give the floor step function. The outer integral is oriented from zero.",
+      "hypotheses": "A bi-infinite orbit lies in the closed unit interval and obeys the logistic map at parameter ninety-eight divided by twenty-five. Two integer sequences tending to positive infinity witness local return and positive separation with the same shifts.",
+      "reviewer": "site-review-QJBjO6Fk3kskRhUOo6DanciWPlAROwr2_QQRpCtDpnE",
+      "scope": "The target addresses the instance question after Equation Three. Remark One asks a separate universal question about the existence of an average for alpha-unpredictable functions.",
+      "source_statement": "On page three, Section Two, Akhmet and Tilessov ask for a bounded integral example immediately after Equation Three and display the nested integral from zero."
+    },
+    "dependencies": "The source credits its reference nine for the logistic orbit. The frozen target uses Mathlib for the real and integer domains, floor, limits and integrals. The existence and bound are proof obligations of the target.",
+    "domains": "The orbit and its recurrence use all integer indices. The witness sequences map natural indices to integers. The floor step function, the exponential filter and the primitive all use real arguments.",
+    "nonvacuity": "The source cites an alpha-unpredictable logistic orbit and directly states its recurrence and range. The positive separation excludes a constant orbit. The bounded step function and integrable exponential kernel give genuine integrals in the boundedness assertion.",
+    "preparer": "site-publication-435a357bc547d58da1722a46d5af74a2239be192",
+    "reviewer": "site-review-QJBjO6Fk3kskRhUOo6DanciWPlAROwr2_QQRpCtDpnE",
+    "source_sha256": "4f639cade421c7e9c5cf8fe9352e2f8351a2cf1eb0d051cb339d8ab9943d993b",
+    "target_digest": "b20d788bcebff69e3f0d4bf56927f46f65e1715c1e2d5f0f928dad1b71c5b51e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Marat Akhmet",
+      "Nurlan Tilessov"
+    ],
+    "locator": "Journal article, page three, Section Two, the open question immediately after Equation Three.",
+    "path": "README.md",
+    "prior_credit": "Akhmet and Tilessov posed this question in the journal article. They attribute the recurrent logistic orbit to Akhmet's monograph Ultra Poincaré Chaos and Alpha Labeling.",
+    "revision": "435a357bc547d58da1722a46d5af74a2239be192",
+    "sha256": "4f639cade421c7e9c5cf8fe9352e2f8351a2cf1eb0d051cb339d8ab9943d993b"
+  },
+  "source_digest": "4f639cade421c7e9c5cf8fe9352e2f8351a2cf1eb0d051cb339d8ab9943d993b",
+  "sources": {
+    "README.md": {
+      "sha256": "4f639cade421c7e9c5cf8fe9352e2f8351a2cf1eb0d051cb339d8ab9943d993b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∃ ψ : ℤ → ℝ,\n  (∀ i : ℤ, ψ i ∈ Set.Icc (0 : ℝ) 1) ∧\n  (∀ i : ℤ, ψ (i + 1) = (98 / 25 : ℝ) * ψ i * (1 - ψ i)) ∧\n  (∃ (ζ η : ℕ → ℤ) (ε₀ : ℝ),\n    0 < ε₀ ∧ Filter.Tendsto ζ Filter.atTop Filter.atTop ∧\n    Filter.Tendsto η Filter.atTop Filter.atTop ∧\n    (∀ (i : ℤ) (ε : ℝ), 0 < ε →\n      ∃ N : ℕ, ∀ n : ℕ, N ≤ n → |ψ (i + ζ n) - ψ i| < ε) ∧\n    (∀ n : ℕ, ε₀ ≤ |ψ (ζ n + η n) - ψ (η n)|)) ∧\n  (let Ω : ℝ → ℝ := fun u => ψ (Int.floor u)\n   let Θ : ℝ → ℝ := fun s =>\n     MeasureTheory.integral (MeasureTheory.volume.restrict (Set.Iic s))\n       (fun u => Real.exp (-2 * (s - u)) * Ω u)\n   ∃ M : ℝ, ∀ t : ℝ, |(∫ s in (0 : ℝ)..t, Θ s)| ≤ M)\n)\n",
+    "state": "preparing",
+    "target_digest": "b20d788bcebff69e3f0d4bf56927f46f65e1715c1e2d5f0f928dad1b71c5b51e"
+  },
+  "target_id": "proposition"
+}
