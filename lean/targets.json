@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-215951-8A3B-AkhmetTilessovLogisticOrbitBoundedPrimitive",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a bi-infinite logistic orbit $\\psi$ satisfying the assumptions below, define the step function and its exponential filter by\n\n$$\\Omega_\\psi(u)=\\psi_{\\lfloor u\\rfloor},\\qquad \\Theta_\\psi(s)=\\int_{-\\infty}^{s}e^{-2(s-u)}\\Omega_\\psi(u)\\,du.$$\n\nDoes there exist such an orbit $\\psi$ for which the primitive\n\n$$I_\\psi(t)=\\int_0^t\\Theta_\\psi(s)\\,ds=\\int_0^t\\int_{-\\infty}^{s}e^{-2(s-u)}\\Omega_\\psi(u)\\,du\\,ds$$\n\nis bounded on $\\mathbb R$? In other words, can one choose such an orbit and a finite constant $M$ such that $|I_\\psi(t)|\\le M$ for all $t\\in\\mathbb R$?",
+          "title": "Can Akhmet and Tilessov's filtered logistic orbit yield a bounded primitive?",
+          "value": "This asks whether the authors' logistic construction supplies a concrete input satisfying the boundedness hypothesis of their theorem on primitives."
+        },
+        "zh": {
+          "statement": "对满足下列条件的双向无穷 logistic 轨道 $\\psi$，定义阶梯函数及其指数滤波为\n\n$$\\Omega_\\psi(u)=\\psi_{\\lfloor u\\rfloor},\\qquad \\Theta_\\psi(s)=\\int_{-\\infty}^{s}e^{-2(s-u)}\\Omega_\\psi(u)\\,du.$$\n\n是否存在这样的轨道 $\\psi$，使得原函数\n\n$$I_\\psi(t)=\\int_0^t\\Theta_\\psi(s)\\,ds=\\int_0^t\\int_{-\\infty}^{s}e^{-2(s-u)}\\Omega_\\psi(u)\\,du\\,ds$$\n\n在 $\\mathbb R$ 上有界？也就是说，能否选出这样的轨道和有限常数 $M$，使得对所有 $t\\in\\mathbb R$ 都有 $|I_\\psi(t)|\\le M$？",
+          "title": "Akhmet 与 Tilessov 的滤波轨道能否产生有界原函数？",
+          "value": "此题检验作者的 logistic 轨道构造能否为原函数定理提供一个满足有界性假设的具体输入。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Marat Akhmet",
+          "Nurlan Tilessov"
+        ],
+        "locator": "Journal article, page three, Section Two, the open question immediately after Equation Three.",
+        "path": "README.md",
+        "prior_credit": "Akhmet and Tilessov posed this question in the journal article. They attribute the recurrent logistic orbit to Akhmet's monograph Ultra Poincaré Chaos and Alpha Labeling.",
+        "revision": "435a357bc547d58da1722a46d5af74a2239be192",
+        "sha256": "4f639cade421c7e9c5cf8fe9352e2f8351a2cf1eb0d051cb339d8ab9943d993b"
+      },
+      "state": "preparing",
+      "target_digest": "b20d788bcebff69e3f0d4bf56927f46f65e1715c1e2d5f0f928dad1b71c5b51e"
+    }
+  }
 }
