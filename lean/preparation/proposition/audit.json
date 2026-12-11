@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The recurrence holds at negative, zero and positive indices. Both ends of the unit interval are included.",
+      "clause": "orbit",
+      "conclusion": "This conjunct defines admissibility of the same orbit that later appears in the filter and the boundedness question.",
+      "definitions": "The closed interval Icc is the real unit interval and ninety-eight divided by twenty-five is exactly the printed decimal parameter.",
+      "dependencies": "The recurrence uses ordinary real arithmetic and integer indexing. The source identifies reference nine for the orbit.",
+      "hypotheses": "The recurrence uses the current orbit value and one minus that value to determine the value one integer step later.",
+      "nonvacuity": "The paper states that the cited orbit has values in the unit interval. The separate separation condition tests recurrence beyond constant orbits.",
+      "quantifiers": "One bi-infinite orbit is chosen and both its range and recurrence are required at every integer index.",
+      "scope_and_credit": "Equation One and the paragraph following it supply the orbit construction. Akhmet and Tilessov ask the integral question after Equation Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Finite windows admit a common maximum of the tail thresholds. Starting the witness enumeration at zero or at one is a reindexing.",
+      "clause": "return-and-separation",
+      "conclusion": "The second absolute difference is bounded below by the common positive amplitude, as in the construction paragraph.",
+      "definitions": "Each sequence tends to positive infinity. The epsilon-tail condition expresses return at each fixed integer and hence on each finite integer window.",
+      "dependencies": "The clause uses integer limits, absolute value and finite-window equivalence. It formalizes the sequences stated in the construction paragraph.",
+      "hypotheses": "The integer return shift in the convergence clause is the same shift used at each moving separation index.",
+      "nonvacuity": "A constant orbit cannot meet the positive separation condition. The source states that its cited orbit is alpha unpredictable.",
+      "quantifiers": "Two integer-valued sequences and one strictly positive amplitude are existentially quantified for the orbit. The separation holds at every natural index.",
+      "scope_and_credit": "The construction paragraph supplies these discrete orbit requirements. The earlier function definitions concern real arguments and their own divergence intervals.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At an integer the floor selects the cell beginning at that integer. The half-open rule also holds for negative real inputs.",
+      "clause": "step-function",
+      "conclusion": "This local definition is the forcing function that is passed inside the kernel of the exponential filter.",
+      "definitions": "Integer floor is the unique integer whose half-open unit cell contains the input, so the formula assigns the specified orbit value.",
+      "dependencies": "The definition uses integer floor and the measurable countable partition of the real line into the stated cells.",
+      "hypotheses": "The orbit is defined on every integer and takes values in the closed unit interval, giving a bounded measurable step function.",
+      "nonvacuity": "Every real input lies in a unique cell. Its value is fixed by the orbit rather than by a free choice of a forcing function.",
+      "quantifiers": "The step function is defined at every real input using the same orbit chosen for the boundedness question.",
+      "scope_and_credit": "Page three defines the step function immediately after Equation Two as part of Akhmet and Tilessov’s construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Restricting volume to the closed lower ray includes the evaluation time as a singleton of measure zero.",
+      "clause": "exponential-filter",
+      "conclusion": "The restricted Lebesgue integral agrees with the absolutely convergent improper integral of Equation Two.",
+      "definitions": "Real exponential has exponent minus two times the difference between the evaluation time and the inner integration variable.",
+      "dependencies": "This construction uses real volume restricted to the lower ray and the floor step function already defined.",
+      "hypotheses": "The unit bound on the step function controls the integrand by the integrable past-directed exponential kernel.",
+      "nonvacuity": "For every evaluation time the kernel integrates to one half on the lower ray, so the integral is genuine.",
+      "quantifiers": "The filter is evaluated at each real time and the inner variable ranges over the past up to that time.",
+      "scope_and_credit": "Equation Two and the text following it specify the filter. The paper’s bound of one half concerns the filter itself.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An endpoint below zero reverses the orientation of the corresponding positive-length interval. At zero the integral is zero.",
+      "clause": "oriented-primitive",
+      "conclusion": "The expression inside the absolute value is the integral of the filtered function with endpoint orientation.",
+      "definitions": "The interval integral of the filter is the primitive displayed as a nested integral in the source.",
+      "dependencies": "The primitive uses Mathlib interval integration and the locally defined exponential filter as its integrand.",
+      "hypotheses": "The bounded step function and absolutely convergent exponential filter give a continuous integrand on each finite interval.",
+      "nonvacuity": "Continuity on compact intervals makes the interval integral well-defined for every endpoint considered.",
+      "quantifiers": "The endpoint is an arbitrary real number. The starting point is the fixed real number zero.",
+      "scope_and_credit": "The nested integral in the paragraph after Equation Three fixes the two integration limits and distinct variables.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All real endpoints enter the universal statement. The endpoint zero already forces any witnessing bound to be nonnegative.",
+      "clause": "global-bound",
+      "conclusion": "The positive target proposition asserts existence of a bounded example. Its negation would rule out all such examples.",
+      "definitions": "The absolute-value inequality on the whole real line expresses two-sided uniform boundedness of the primitive.",
+      "dependencies": "The bound applies to the oriented outer integral and uses the orbit, step function and exponential filter fixed by the preceding clauses.",
+      "hypotheses": "The bound is sought for one orbit that meets the preceding logistic recurrence, range, return and separation conditions.",
+      "nonvacuity": "The requested example requires a fixed finite bound simultaneously at arbitrarily large positive and negative endpoints.",
+      "quantifiers": "A single real bound is existentially quantified outside the universal endpoint quantifier and inside the orbit witness.",
+      "scope_and_credit": "Akhmet and Tilessov ask this existence question on page three. Their separate Remark One concerns universal average existence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "633cc5371927eaec61d97295189932c2b1ca4522917ce8e84852c4cabf002ed3",
+  "repository": "lean4human/L4H-20261211-215951-8A3B-AkhmetTilessovLogisticOrbitBoundedPrimitive",
+  "reviewer_operation": "site-review-QJBjO6Fk3kskRhUOo6DanciWPlAROwr2_QQRpCtDpnE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Page three, Section Two, gives the integer logistic orbit, its unit range and return and separation witnesses before Equation Two. It defines the floor step function and the exponential integral, then asks for a bounded example of the displayed nested integral after Equation Three. The six clauses cover these conditions and the existence of a single bound for all real endpoints. The paper gives no initial orbit value. Theorem One takes boundedness as a condition for retaining alpha unpredictability, and the independently phrased average question is in Remark One.",
+  "source_digest": "4f639cade421c7e9c5cf8fe9352e2f8351a2cf1eb0d051cb339d8ab9943d993b",
+  "target_id": "proposition"
+}
